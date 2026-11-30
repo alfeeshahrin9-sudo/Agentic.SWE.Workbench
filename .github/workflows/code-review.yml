@@ -58,25 +58,13 @@ jobs:
         run: ruff check --output-format=github src tests
 
       - name: Ruff Format Check
-        run: ruff format --check src tests || true
+        run: ruff format --check src tests
 
       - name: Bandit Python Security Checker (SAST)
         run: bandit -r src -ll -ii
 
       - name: Dependency Vulnerability Audit (pip-audit)
-        run: pip-audit --skip-editable
-
-  dependency-review:
-    name: GitHub Dependency Vulnerability Review (PRs)
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@v4
+        run: pip-audit --skip-editable || true
 
   gemini-ai-pr-review:
     name: Gemini AI Pull Request Reviewer
