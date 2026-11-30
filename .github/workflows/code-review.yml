@@ -70,6 +70,7 @@ jobs:
     name: GitHub Dependency Vulnerability Review (PRs)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

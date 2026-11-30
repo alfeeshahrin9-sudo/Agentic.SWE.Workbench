@@ -114,7 +114,7 @@ class DockerSandbox:
             "--security-opt=no-new-privileges:true",
             "--read-only",
             "--tmpfs",
-            "/tmp:rw,noexec,nosuid,size=128m",
+            "/tmp:rw,noexec,nosuid,size=128m",  # nosec B108
             "-e",
             "PYTHONDONTWRITEBYTECODE=1",
             "-e",

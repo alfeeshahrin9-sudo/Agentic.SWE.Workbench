@@ -126,10 +126,9 @@ def programmer_apply(state: RunState, sandbox: LocalSandbox, settings: Settings)
         revision = ""
         if state.reviews and not state.reviews[-1].approved:
             revision = state.reviews[-1].revision_brief
-        state.patches = (
-            _llm_patches(state, sandbox, settings, revision_brief=revision)
-            or _heuristic_patches(state, sandbox, repair_brief=revision or None)
-        )
+        state.patches = _llm_patches(
+            state, sandbox, settings, revision_brief=revision
+        ) or _heuristic_patches(state, sandbox, repair_brief=revision or None)
 
     _apply_patches(state, sandbox, settings)
     return _run_tests(state, sandbox)
@@ -157,9 +156,8 @@ def diagnostic_heal(state: RunState, sandbox: LocalSandbox, settings: Settings) 
     diagnosis, brief = diagnose_failure(latest)
     brief = refine_repair_brief(diagnosis, brief, prior_attempts=attempt_no - 1)
 
-    patches = (
-        _llm_patches(state, sandbox, settings, repair_brief=brief)
-        or _heuristic_patches(state, sandbox, repair_brief=brief)
+    patches = _llm_patches(state, sandbox, settings, repair_brief=brief) or _heuristic_patches(
+        state, sandbox, repair_brief=brief
     )
     heal = HealAttempt(
         attempt=attempt_no,
@@ -461,16 +459,10 @@ def _heuristic_patches(
         current = sandbox.read_file(target)
     except Exception:
         if target.endswith((".ts", ".tsx", ".js", ".jsx")):
-            content = (
-                "export function add(a, b) {\n"
-                "  return a + b;\n"
-                "}\n"
-            )
+            content = "export function add(a, b) {\n  return a + b;\n}\n"
         else:
             content = (
-                '"""Calculator utilities."""\n\n'
-                "def add(a: int, b: int) -> int:\n"
-                "    return a + b\n"
+                '"""Calculator utilities."""\n\ndef add(a: int, b: int) -> int:\n    return a + b\n'
             )
         return [FilePatch(path=target, content=content)]
 

@@ -262,7 +262,9 @@ def factory_approve(
         return _format_run_state(resumed)
 
     if not repo_path or not ticket:
-        raise ValueError("Provide either run_id to resume a paused run, or both repo_path and ticket.")
+        raise ValueError(
+            "Provide either run_id to resume a paused run, or both repo_path and ticket."
+        )
 
     root = Path(repo_path).resolve()
     if not root.is_dir():

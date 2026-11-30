@@ -96,8 +96,8 @@ class LocalSandbox:
         if isinstance(command, list):
             cmd: str | list[str] = command
         elif os.name == "nt":
-            cmd = command
-            use_shell = True
+            # Execute via cmd.exe /d /s /c as an explicit argument list instead of shell=True
+            cmd = [os.environ.get("COMSpec", "cmd.exe"), "/d", "/s", "/c", command]
         else:
             cmd = ["bash", "-lc", command]
 

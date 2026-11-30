@@ -255,7 +255,9 @@ def resume_factory_run(
         persist_run(run, settings.runs_dir)
         return run
 
-    work_path = Path(run.work_dir) if run.work_dir else (settings.runs_dir / run.run_id / "workspace")
+    work_path = (
+        Path(run.work_dir) if run.work_dir else (settings.runs_dir / run.run_id / "workspace")
+    )
     policy = CommandPolicy.from_mode(
         settings.command_policy_mode,
         extra_allowlist=settings.command_allowlist,

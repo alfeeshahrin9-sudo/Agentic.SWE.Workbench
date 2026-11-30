@@ -15,9 +15,7 @@ _CLASS_RE = re.compile(r"(?:export\s+)?class\s+([A-Za-z_][A-Za-z0-9_]*)\b")
 _ARROW_RE = re.compile(
     r"(?:export\s+)?(?:const|let|var)\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>"
 )
-_IMPORT_RE = re.compile(
-    r"""(?:import|export)\s+(?:[^'"]*\s+from\s+)?['"]([^'"]+)['"]"""
-)
+_IMPORT_RE = re.compile(r"""(?:import|export)\s+(?:[^'"]*\s+from\s+)?['"]([^'"]+)['"]""")
 _REQUIRE_RE = re.compile(r"""require\(\s*['"]([^'"]+)['"]\s*\)""")
 
 
@@ -69,7 +67,9 @@ def _walk_ts_node(graph: DependencyGraph, rel: str, source: bytes, node) -> None
     if typ in {"function_declaration", "method_definition", "generator_function_declaration"}:
         name_node = node.child_by_field_name("name")
         if name_node is not None:
-            name = source[name_node.start_byte : name_node.end_byte].decode("utf-8", errors="ignore")
+            name = source[name_node.start_byte : name_node.end_byte].decode(
+                "utf-8", errors="ignore"
+            )
             graph.add_symbol(
                 SymbolNode(
                     name=name,
@@ -81,7 +81,9 @@ def _walk_ts_node(graph: DependencyGraph, rel: str, source: bytes, node) -> None
     elif typ == "class_declaration":
         name_node = node.child_by_field_name("name")
         if name_node is not None:
-            name = source[name_node.start_byte : name_node.end_byte].decode("utf-8", errors="ignore")
+            name = source[name_node.start_byte : name_node.end_byte].decode(
+                "utf-8", errors="ignore"
+            )
             graph.add_symbol(
                 SymbolNode(
                     name=name,
