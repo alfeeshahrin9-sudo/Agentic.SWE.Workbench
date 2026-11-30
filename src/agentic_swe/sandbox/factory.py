@@ -44,6 +44,4 @@ def create_sandbox(
             work_dir=work_dir,
             settings=settings,
         )
-    raise SandboxError(
-        f"Unknown sandbox backend '{backend}'. Supported: local, docker, e2b"
-    )
+    raise SandboxError(f"Unknown sandbox backend '{backend}'. Supported: local, docker, e2b")

@@ -30,12 +30,10 @@ def test_heuristic_reviewer_approves_green_run(tmp_path: Path):
         patches=[
             FilePatch(
                 path="src/calculator.py",
-                content='def add(a: int, b: int) -> int:\n    return a + b\n',
+                content="def add(a: int, b: int) -> int:\n    return a + b\n",
             )
         ],
-        test_results=[
-            TestResult(command="pytest -q", exit_code=0, stdout="ok", passed=True)
-        ],
+        test_results=[TestResult(command="pytest -q", exit_code=0, stdout="ok", passed=True)],
     )
     settings = Settings(runs_dir=tmp_path / "runs")
     out = reviewer_review(state, sandbox, settings)
@@ -65,9 +63,7 @@ def test_heuristic_reviewer_blocks_deleted_js_test(tmp_path: Path):
                 action="delete",
             )
         ],
-        test_results=[
-            TestResult(command="npm test", exit_code=0, stdout="ok", passed=True)
-        ],
+        test_results=[TestResult(command="npm test", exit_code=0, stdout="ok", passed=True)],
     )
     settings = Settings(runs_dir=tmp_path / "runs")
     out = reviewer_review(state, sandbox, settings)

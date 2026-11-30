@@ -238,7 +238,11 @@ def _evaluate_gold(task: EvalTask, work_dir: str | None) -> tuple[bool, float, l
                 all_ok = False
                 notes.append(f"Found forbidden substring {needle!r} in {rel_path}")
 
-    avg_sim = round(sum(similarities) / len(similarities), 4) if similarities else (1.0 if all_ok else 0.0)
+    avg_sim = (
+        round(sum(similarities) / len(similarities), 4)
+        if similarities
+        else (1.0 if all_ok else 0.0)
+    )
     return all_ok, avg_sim, notes
 
 

@@ -92,12 +92,11 @@ class LocalSandbox:
         venv_bin = str(Path(sys.executable).resolve().parent)
         env["PATH"] = f"{venv_bin}{os.pathsep}{env.get('PATH', '')}"
 
-        use_shell = False
         if isinstance(command, list):
             cmd: str | list[str] = command
         elif os.name == "nt":
-            cmd = command
-            use_shell = True
+            # Execute via cmd.exe /d /s /c as an explicit argument list instead of shell=True
+            cmd = [os.environ.get("COMSpec", "cmd.exe"), "/d", "/s", "/c", command]
         else:
             cmd = ["bash", "-lc", command]
 
@@ -107,7 +106,6 @@ class LocalSandbox:
                 cmd,
                 cwd=self.work_dir,
                 env=env,
-                shell=use_shell,
                 capture_output=True,
                 text=True,
                 timeout=timeout,

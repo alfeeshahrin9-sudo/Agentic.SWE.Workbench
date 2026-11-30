@@ -160,7 +160,9 @@ def test_free_llm_provider_settings():
     assert groq_cfg.resolved_base_url == "https://api.groq.com/openai/v1"
 
     gemini_cfg = Settings(llm_provider="gemini", openai_api_key="AIza_test")
-    assert gemini_cfg.resolved_base_url == "https://generativelanguage.googleapis.com/v1beta/openai/"
+    assert (
+        gemini_cfg.resolved_base_url == "https://generativelanguage.googleapis.com/v1beta/openai/"
+    )
 
 
 def test_programmer_mcp_tool_calling_loop(tmp_path: Path, monkeypatch):
@@ -184,14 +186,14 @@ def test_programmer_mcp_tool_calling_loop(tmp_path: Path, monkeypatch):
     }.issubset(tool_names)
 
     # Simulate an LLM tool-calling execution that reads, writes, and tests via MCP tools
-    fixed_code = '"""Calculator utilities."""\n\ndef add(a: int, b: int) -> int:\n    return a + b\n'
+    fixed_code = (
+        '"""Calculator utilities."""\n\ndef add(a: int, b: int) -> int:\n    return a + b\n'
+    )
 
     def fake_tool_agent(cfg, *, system, user, tools, max_steps=6):
         t_map = {t.name: t for t in tools}
         t_map["mcp_sandbox_read_file"].invoke({"path": "src/calculator.py"})
-        t_map["mcp_sandbox_write_file"].invoke(
-            {"path": "src/calculator.py", "content": fixed_code}
-        )
+        t_map["mcp_sandbox_write_file"].invoke({"path": "src/calculator.py", "content": fixed_code})
         return [
             {
                 "tool": "mcp_sandbox_write_file",
